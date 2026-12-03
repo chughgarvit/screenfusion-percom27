@@ -3,3 +3,7 @@
 {"n":2,"snrDb":20,"trials":150,"orderAccPct":100,"failed":0,"latErrMedianMs":3.505367553367389,"latErrP95Ms":9.188873675979028,"centreDistErrMedianCm":1.0083956453121947,"centreDistErrP95Cm":3.046265704770834}
 {"n":3,"snrDb":0,"trials":150,"orderAccPct":99.33333333333333,"failed":0,"latErrMedianMs":4.022638849800518,"latErrP95Ms":11.26743670732089,"centreDistErrMedianCm":1.1169594493763721,"centreDistErrP95Cm":3.500950837882137}
 {"n":3,"snrDb":10,"trials":150,"orderAccPct":100,"failed":0,"latErrMedianMs":3.864723192030379,"latErrP95Ms":11.195549630737542,"centreDistErrMedianCm":1.173550868788756,"centreDistErrP95Cm":3.250892049932657}
+{"n":3,"snrDb":20,"trials":150,"orderAccPct":100,"failed":0,"latErrMedianMs":3.800671518029346,"latErrP95Ms":9.97702558121074,"centreDistErrMedianCm":1.12077511888408,"centreDistErrP95Cm":3.44708312728578}
+{"n":4,"snrDb":0,"trials":150,"orderAccPct":99.33333333333333,"failed":0,"latErrMedianMs":3.6730808839632116,"latErrP95Ms":11.716453260184629,"centreDistErrMedianCm":1.1904770375614855,"centreDistErrP95Cm":3.5876611182724933}
+{"n":4,"snrDb":10,"trials":150,"orderAccPct":99.33333333333333,"failed":0,"latErrMedianMs":3.8789530474088263,"latErrP95Ms":11.663958721556037,"centreDistErrMedianCm":1.2132894069885491,"centreDistErrP95Cm":3.6551547177913912}
+{"n":4,"snrDb":20,"trials":150,"orderAccPct":100,"failed":0,"latErrMedianMs":3.975210278836558,"latErrP95Ms":11.068840613106861,"centreDistErrMedianCm":1.1866135685544885,"centreDistErrP95Cm":3.8640962996365134}
