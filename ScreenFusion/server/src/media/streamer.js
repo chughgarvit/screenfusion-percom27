@@ -40,7 +40,12 @@ export async function buildCalibrationClip() {
 }
 
 export function mountMedia(app) {
-  app.use('/media', express.static(path.resolve(config.mediaDir)));
+  app.use('/media', express.static(path.resolve(config.mediaDir), {
+    setHeaders: (res) => {
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Content-Security-Policy', "sandbox; default-src 'none'");
+    },
+  }));
   let clip = null;
   const ready = buildCalibrationClip().then((f) => { clip = f; log.info('calibration clip:', path.basename(f)); });
   app.get('/calib/clip', async (_req, res) => {

@@ -27,7 +27,10 @@ uploadRouter.post('/upload', upload.single('video'), async (req, res) => {
     res.json({ url: `${config.publicUrl}/media/${id}/index.m3u8` });
   } catch (e) {
     log.warn('HLS transcode failed, serving the original file:', e.message);
-    const ext = path.extname(req.file.originalname || '') || '.mp4';
+    // never trust the client's file name: only known video extensions are served back
+    const allowed = new Set(['.mp4', '.m4v', '.mov', '.webm', '.mkv']);
+    let ext = path.extname(req.file.originalname || '').toLowerCase();
+    if (!allowed.has(ext)) ext = '.mp4';
     fs.copyFileSync(req.file.path, path.join(outDir, 'video' + ext));
     res.json({ url: `${config.publicUrl}/media/${id}/video${ext}` });
   }
