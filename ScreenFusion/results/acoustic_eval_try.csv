@@ -1,0 +1,2 @@
+n,snrDb,trials,orderAccPct,failed,latErrMedianMs,latErrP95Ms,centreDistErrMedianCm,centreDistErrP95Cm
+4,10,60,100,0,4.08,11.48,1.18,3.71

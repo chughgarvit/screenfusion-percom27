@@ -62,7 +62,9 @@ async function finish(hub, run, why) {
     const fs_ = config.acoustic.fs;
     const recs = [];
     for (const id of run.ids) recs.push(await decodeAudioFile(run.files.get(id), fs_));
-    const res = analyzeRecordings(recs, fs_, { n: run.ids.length, rounds: config.acoustic.rounds, slotMs: config.acoustic.slotMs });
+    // approximate physical widths from the reported screen width (1 dp ~ 1/160 inch)
+    const widthsM = run.ids.map((id) => (hub.devices.get(id)?.screen?.width ?? 360) * 0.000159);
+    const res = analyzeRecordings(recs, fs_, { n: run.ids.length, rounds: config.acoustic.rounds, slotMs: config.acoustic.slotMs, widthsM });
     const order = orderFromCoords(run.ids, res.coords, run.anchorId, run.flip);
     applyResult(hub, run, res, order);
   } catch (e) {

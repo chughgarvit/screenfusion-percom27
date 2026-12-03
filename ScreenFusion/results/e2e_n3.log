@@ -1,0 +1,18 @@
+acoustic: {"ok":true,"orderCorrect":true,"order":["dev0","dev2","dev1"],"trueOrder":["dev0","dev2","dev1"],"estLatencyMs":[27.5,74.5,0],"trueRelLatencyMs":[23.28803571872413,66.60967868752778,0],"minSnrDb":47.577142558015794}
+{"mode":"naive","n":3,"seed":1,"startSkewMs":66.19133073584555,"steadyMedianMs":65.0841952245446,"steadyP95Ms":65.74900964549124,"pctUnder20":0}
+{"mode":"scheduled","n":3,"seed":1,"startSkewMs":45.06520719843684,"steadyMedianMs":43.98829758158536,"steadyP95Ms":44.626953227526975,"pctUnder20":0}
+{"mode":"threshold","n":3,"seed":1,"startSkewMs":80.31227029621368,"steadyMedianMs":41.916233356430894,"steadyP95Ms":48.11853611470724,"pctUnder20":18.739054290718038}
+{"mode":"proportional","n":3,"seed":1,"startSkewMs":63.32298127186368,"steadyMedianMs":7.232283584016841,"steadyP95Ms":10.09002585725393,"pctUnder20":100}
+{"mode":"proportional+comp","n":3,"seed":1,"startSkewMs":29.455116587341763,"steadyMedianMs":7.755268523847917,"steadyP95Ms":17.70291512310505,"pctUnder20":100}
+acoustic: {"ok":true,"orderCorrect":true,"order":["dev0","dev2","dev1"],"trueOrder":["dev0","dev2","dev1"],"estLatencyMs":[0,42.5,49.3],"trueRelLatencyMs":[0,53.17057083360851,60.09226821362972],"minSnrDb":47.55013556371365}
+{"mode":"naive","n":3,"seed":2,"startSkewMs":91.66285848470528,"steadyMedianMs":93.9318261888111,"steadyP95Ms":95.29123541966328,"pctUnder20":0}
+{"mode":"scheduled","n":3,"seed":2,"startSkewMs":67.09228679043736,"steadyMedianMs":65.77436110729468,"steadyP95Ms":66.55525881171634,"pctUnder20":0}
+{"mode":"threshold","n":3,"seed":2,"startSkewMs":30.031030068967084,"steadyMedianMs":51.77273312124453,"steadyP95Ms":65.55177591293031,"pctUnder20":1.9163763066202089}
+{"mode":"proportional","n":3,"seed":2,"startSkewMs":65.40673800511286,"steadyMedianMs":7.893847788887797,"steadyP95Ms":19.736181045560805,"pctUnder20":100}
+{"mode":"proportional+comp","n":3,"seed":2,"startSkewMs":15.413153763816808,"steadyMedianMs":6.466032832118799,"steadyP95Ms":18.676377021236114,"pctUnder20":100}
+acoustic: {"ok":true,"orderCorrect":true,"order":["dev0","dev2","dev1"],"trueOrder":["dev0","dev2","dev1"],"estLatencyMs":[74.6,0,74.1],"trueRelLatencyMs":[63.49443593993783,0,65.9310538507998],"minSnrDb":47.54068925228786}
+{"mode":"naive","n":3,"seed":3,"startSkewMs":19.129622626149853,"steadyMedianMs":19.792703427981905,"steadyP95Ms":21.297444048289254,"pctUnder20":56.187290969899664}
+{"mode":"scheduled","n":3,"seed":3,"startSkewMs":68.46179459003179,"steadyMedianMs":70.89855558513955,"steadyP95Ms":72.34377620265586,"pctUnder20":0}
+{"mode":"threshold","n":3,"seed":3,"startSkewMs":78.62957796662522,"steadyMedianMs":20.70287847763393,"steadyP95Ms":22.14591016382328,"pctUnder20":28.097731239092493}
+{"mode":"proportional","n":3,"seed":3,"startSkewMs":82.05964363687963,"steadyMedianMs":15.246704979828792,"steadyP95Ms":19.696297019206394,"pctUnder20":100}
+{"mode":"proportional+comp","n":3,"seed":3,"startSkewMs":12.332532971791807,"steadyMedianMs":10.298986956651788,"steadyP95Ms":18.685328287060837,"pctUnder20":99.82547993019197}

@@ -4,8 +4,9 @@ import { getPlayer, handleSync } from '../audio/audioSync';
 import { getState, setState } from '../state/store';
 import { createLatencyEstimator, startupLatencyMs } from '../sync/latencyComp';
 import { logSync } from './syncLogger';
+import { runAt } from '../sync/preciseTimer';
 
-let timer = null;
+let cancelTimer = () => {};
 let probe = null;
 export const latency = createLatencyEstimator();
 
@@ -41,7 +42,7 @@ function startNow(p, position) {
 }
 
 function schedulePlay({ at, position, naive }) {
-  clearTimeout(timer);
+  cancelTimer();
   const p = getPlayer();
   if (!p) return;
   try {
@@ -62,18 +63,17 @@ function schedulePlay({ at, position, naive }) {
     }
     p.pause();
     p.currentTime = position; // pre-seek while waiting
-    timer = setTimeout(() => { try { startNow(p, position); } catch {} }, delay);
+    cancelTimer = runAt(fireAt, () => { try { startNow(p, position); } catch {} });
   } catch {}
 }
 
 function schedulePause({ at, position }) {
-  clearTimeout(timer);
+  cancelTimer();
   const p = getPlayer();
   if (!p) return;
-  const delay = Math.max(0, toLocalTime(at) - Date.now());
-  timer = setTimeout(() => {
+  cancelTimer = runAt(toLocalTime(at), () => {
     try { p.pause(); p.currentTime = position; } catch {}
-  }, delay);
+  });
 }
 
 function seek({ position }) {

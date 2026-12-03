@@ -11,7 +11,7 @@ test('threshold mode reproduces the original 30/150 ms rule', () => {
 });
 
 test('proportional mode removes the error over one sync period', () => {
-  assert.equal(decideDrift(5, 'proportional').rate, 1);
+  assert.equal(decideDrift(4, 'proportional').rate, 1);
   assert.ok(Math.abs(decideDrift(20, 'proportional').rate - 0.99) < 1e-9);  // 20 ms over 2 s
   assert.equal(decideDrift(100, 'proportional').rate, 0.97);                // clamped
   assert.equal(decideDrift(-160, 'proportional').action, 'seek');

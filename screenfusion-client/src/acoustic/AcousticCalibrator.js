@@ -12,6 +12,7 @@ import { useAudioRecorder, AudioModule, setAudioModeAsync, AudioQuality, IOSOutp
 import { on, getDeviceId } from '../services/socket';
 import { toLocalTime } from '../services/clockSync';
 import { getState, setState } from '../state/store';
+import { runAt } from '../sync/preciseTimer';
 
 const RECORDING = {
   extension: '.m4a',
@@ -23,7 +24,7 @@ const RECORDING = {
   web: {},
 };
 
-const sleepUntilLocal = (tLocal) => new Promise((r) => setTimeout(r, Math.max(0, tLocal - Date.now())));
+const sleepUntilLocal = (tLocal) => new Promise((r) => runAt(tLocal, r));
 
 export default function AcousticCalibrator() {
   const recorder = useAudioRecorder(RECORDING);
