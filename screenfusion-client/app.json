@@ -27,7 +27,8 @@
         {
           "microphonePermission": "ScreenFusion listens for short chirps from the other phones to find their order."
         }
-      ]
+      ],
+      "expo-asset"
     ]
   }
 }

@@ -1,0 +1,8 @@
+12:54:02.127 [info] ScreenFusion server on :3994
+12:54:02.128 [info] calibration clip: calib.wav
+12:54:02.173 [info] joined: dev0 (1/4)
+12:54:02.204 [info] joined: dev1 (2/4)
+12:54:02.235 [info] joined: dev2 (3/4)
+12:54:02.267 [info] joined: dev3 (4/4)
+12:54:04.806 [info] acoustic run mx7k3h1i: 4 devices, 3 rounds
+12:54:16.571 [info] acoustic result: {"runId":"mx7k3h1i","order":["dev0","dev3","dev2","dev1"],"ids":["dev0","dev1","dev2","dev3"],"distancesCm":[[0,30.7,19.6,11.2],[30.7,0,13.3,20.9],[19.6,13.3,0,7.9],[11.2,20.9,7.9,0]],"latencyMs":[84.3,48.1,33.6,0],"latSpreadMs":[11.5,4.1,10.6,0],"minSnrDb":47.54947641247605,"roundsUsed":3}

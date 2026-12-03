@@ -4,7 +4,8 @@
   "main": "index.js",
   "dependencies": {
     "expo": "~57.0.31",
-    "expo-audio": "~57.0.0",
+    "expo-asset": "~57.0.22",
+    "expo-audio": "~57.0.5",
     "expo-battery": "~57.0.3",
     "expo-document-picker": "~57.0.3",
     "expo-sensors": "~57.0.3",

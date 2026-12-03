@@ -110,4 +110,4 @@ export async function handleMessage(device, msg) {
 }
 
 /** Short label of the current mode, written into every sync-log row. */
-export const modeName = (m) => (!m.schedule ? 'naive' : `${m.drift}${m.latencyComp ? '+comp' : ''}`);
+export const modeName = (m) => (!m.schedule ? 'naive' : m.drift === 'off' ? 'scheduled' : `${m.drift}${m.latencyComp ? '+comp' : ''}`);

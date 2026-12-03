@@ -1,0 +1,16 @@
+mode,devices,runs,steady_p95_ms_median,start_skew_ms_median,steady_median_ms_median
+naive,2,3,25.9,21.7,24.3
+naive,3,3,78.9,79.4,78.3
+naive,4,3,69.9,70.4,67.8
+scheduled,2,3,30.2,25.4,28.4
+scheduled,3,3,82.0,78.5,80.7
+scheduled,4,3,58.3,59.7,56.4
+threshold,2,3,20.6,8.8,14.1
+threshold,3,3,48.3,56.6,31.1
+threshold,4,3,50.3,77.6,24.0
+proportional,2,3,15.3,25.6,5.3
+proportional,3,3,10.0,59.4,7.7
+proportional,4,3,20.6,80.7,13.2
+proportional+comp,2,3,8.7,13.5,3.5
+proportional+comp,3,3,15.9,11.6,7.1
+proportional+comp,4,3,19.9,20.7,8.9

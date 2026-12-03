@@ -19,7 +19,8 @@ const RECORDING = {
   sampleRate: 48000,
   numberOfChannels: 1,
   bitRate: 128000,
-  android: { outputFormat: 'mpeg4', audioEncoder: 'aac' },
+  // 'unprocessed' = raw microphone (no automatic gain control / noise suppression) when available
+  android: { outputFormat: 'mpeg4', audioEncoder: 'aac', audioSource: 'unprocessed' },
   ios: { extension: '.wav', outputFormat: IOSOutputFormat.LINEARPCM, audioQuality: AudioQuality.MAX, linearPCMBitDepth: 16, linearPCMIsBigEndian: false, linearPCMIsFloat: false },
   web: {},
 };

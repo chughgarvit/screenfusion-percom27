@@ -1,0 +1,70 @@
+{
+  "acoustic": {
+    "ok": true,
+    "orderCorrect": true,
+    "order": [
+      "dev0",
+      "dev1"
+    ],
+    "trueOrder": [
+      "dev0",
+      "dev1"
+    ],
+    "estLatencyMs": [
+      0,
+      20
+    ],
+    "trueRelLatencyMs": [
+      0,
+      20.5526811350137
+    ],
+    "minSnrDb": 47.583857673108376
+  },
+  "results": [
+    {
+      "mode": "naive",
+      "n": 2,
+      "seed": 3,
+      "startSkewMs": 21.727956021147406,
+      "steadyMedianMs": 24.319940156365192,
+      "steadyP95Ms": 25.880777119225968,
+      "pctUnder20": 0
+    },
+    {
+      "mode": "scheduled",
+      "n": 2,
+      "seed": 3,
+      "startSkewMs": 5.490847441637015,
+      "steadyMedianMs": 2.968604246278119,
+      "steadyP95Ms": 4.460729538583837,
+      "pctUnder20": 100
+    },
+    {
+      "mode": "threshold",
+      "n": 2,
+      "seed": 3,
+      "startSkewMs": 8.783146902307635,
+      "steadyMedianMs": 14.143742291547824,
+      "steadyP95Ms": 15.639377262143535,
+      "pctUnder20": 100
+    },
+    {
+      "mode": "proportional",
+      "n": 2,
+      "seed": 3,
+      "startSkewMs": 25.645495819859207,
+      "steadyMedianMs": 9.387710426934063,
+      "steadyP95Ms": 15.275509564744425,
+      "pctUnder20": 100
+    },
+    {
+      "mode": "proportional+comp",
+      "n": 2,
+      "seed": 3,
+      "startSkewMs": 10.116481417455361,
+      "steadyMedianMs": 1.923662837856682,
+      "steadyP95Ms": 6.611444030341226,
+      "pctUnder20": 100
+    }
+  ]
+}

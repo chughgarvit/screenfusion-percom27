@@ -6,3 +6,7 @@
 dist/
 sf-new/
 **/server/logs/
+
+.bundle_check/
+**/results/e2e*/media/
+**/results/e2e*/uploads/

@@ -1,0 +1,31 @@
+{
+  "runId": "mx7jxslj",
+  "order": [
+    "dev0",
+    "dev1"
+  ],
+  "ids": [
+    "dev0",
+    "dev1"
+  ],
+  "distancesCm": [
+    [
+      0,
+      7.7
+    ],
+    [
+      7.7,
+      0
+    ]
+  ],
+  "latencyMs": [
+    24.6,
+    0
+  ],
+  "latSpreadMs": [
+    5.2,
+    0
+  ],
+  "minSnrDb": 46.915739526065565,
+  "roundsUsed": 3
+}
