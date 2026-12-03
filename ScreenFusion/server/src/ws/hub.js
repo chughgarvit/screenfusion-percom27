@@ -8,7 +8,8 @@ class Hub {
   }
 
   reset() {
-    this.state = { source: null, layout: null, playing: false, startAt: 0, startPos: 0, waiting: false };
+    this.state = { source: null, layout: null, playing: false, startAt: 0, startPos: 0, waiting: false, latencyComp: {} };
+    this.mode = { ...config.mode };
   }
 
   /** Returns the device, or null when the room is full. Re-joining with the same id keeps the slot. */

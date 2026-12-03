@@ -4,6 +4,18 @@ import { handlePing } from '../sync/clockSync.js';
 import { assignTiles } from '../layout/tileAssigner.js';
 import { SLOT_ORDER } from '../layout/ruleLayout.js';
 import * as scheduler from '../sync/playScheduler.js';
+import { appendSyncLog } from '../sync/syncLog.js';
+import { startCalibration, flipLast } from '../acoustic/session.js';
+
+/** Validates and applies a mode change, then tells every device. */
+export function setMode(patch = {}) {
+  const m = hub.mode;
+  if (['proportional', 'threshold', 'off'].includes(patch.drift)) m.drift = patch.drift;
+  if (typeof patch.schedule === 'boolean') m.schedule = patch.schedule;
+  if (typeof patch.latencyComp === 'boolean') m.latencyComp = patch.latencyComp;
+  hub.broadcast(MSG.MODE, { mode: m });
+  return m;
+}
 
 function onBufferChange() {
   const st = hub.state;
@@ -76,5 +88,26 @@ export async function handleMessage(device, msg) {
     case MSG.SEEK:
       if (master && Number.isFinite(msg.position)) scheduler.seek(hub, msg.position);
       break;
+
+    case MSG.SET_MODE:
+      if (master) setMode(msg.mode);
+      break;
+
+    case MSG.SYNC_LOG:
+      appendSyncLog(device.id, modeName(hub.mode), msg.rows);
+      break;
+
+    case MSG.ACOUSTIC_FLIP:
+      if (master) flipLast(hub);
+      break;
+
+    case MSG.ACOUSTIC_REQUEST:
+      if (master) {
+        try { startCalibration(hub, { flip: !!msg.flip }); } catch (e) { send(device.ws, MSG.ACOUSTIC_STATUS, { stage: 'failed', error: e.message }); }
+      }
+      break;
   }
 }
+
+/** Short label of the current mode, written into every sync-log row. */
+export const modeName = (m) => (!m.schedule ? 'naive' : `${m.drift}${m.latencyComp ? '+comp' : ''}`);

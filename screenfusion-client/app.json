@@ -21,7 +21,13 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-video"
+      "expo-video",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "ScreenFusion listens for short chirps from the other phones to find their order."
+        }
+      ]
     ]
   }
 }

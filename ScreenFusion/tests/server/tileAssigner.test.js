@@ -14,8 +14,8 @@ test('isValidOrder rejects duplicates and unknown ids', () => {
   assert.equal(isValidOrder(null, ds), false);
 });
 
-test('orderBySlot follows left, middle, right', () => {
-  const order = orderBySlot([dev('c', 'right'), dev('a', 'left'), dev('b', 'middle')]).map((d) => d.id);
+test('orderBySlot follows slots 1, 2, 3 (left to right)', () => {
+  const order = orderBySlot([dev('c', '3'), dev('a', '1'), dev('b', '2')]).map((d) => d.id);
   assert.deepEqual(order, ['a', 'b', 'c']);
 });
 
@@ -26,6 +26,6 @@ test('bezelComp counts the bezel gap in the virtual width', () => {
 });
 
 test('manual slots skip the LLM and use rules', async () => {
-  const l = await assignTiles([dev('a', 'left'), dev('b', 'right')]);
+  const l = await assignTiles([dev('a', '1'), dev('b', '2')]);
   assert.equal(l.source, 'rules');
 });

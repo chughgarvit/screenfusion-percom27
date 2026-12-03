@@ -6,6 +6,7 @@ import { on, disconnect, getDeviceId } from './src/services/socket';
 import { startClockSync } from './src/services/clockSync';
 import { registerPlaybackHandlers } from './src/services/playScheduler';
 import { startSensors } from './src/services/sensors';
+import AcousticCalibrator from './src/acoustic/AcousticCalibrator';
 import JoinScreen from './src/screens/JoinScreen';
 import LobbyScreen from './src/screens/LobbyScreen';
 import LayoutScreen from './src/screens/LayoutScreen';
@@ -24,6 +25,7 @@ function Root() {
   return (
     <View style={[styles.root, pad]}>
       <Current />
+      <AcousticCalibrator />
     </View>
   );
 }
@@ -32,7 +34,7 @@ export default function App() {
   useEffect(() => {
     const offs = [
       on('welcome', (m) => {
-        setState({ deviceId: m.deviceId, maxDevices: m.maxDevices, screen: 'lobby' });
+        setState({ deviceId: m.deviceId, maxDevices: m.maxDevices, screen: 'lobby', ...(m.mode ? { mode: m.mode } : {}) });
         startClockSync();
         stopSensors?.();
         stopSensors = startSensors();
@@ -51,6 +53,8 @@ export default function App() {
       on('buffering', () => setState({ buffering: true })),
       on('play', () => setState({ buffering: false, playing: true })),
       on('pause', () => setState({ playing: false })),
+      on('mode', (m) => setState({ mode: m.mode })),
+      on('acoustic_status', (m) => setState({ acoustic: m })),
       registerPlaybackHandlers(),
     ];
     return () => offs.forEach((f) => f());

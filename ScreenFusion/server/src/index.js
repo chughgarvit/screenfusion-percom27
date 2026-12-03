@@ -6,14 +6,19 @@ import { config } from './config.js';
 import { log } from './utils/logger.js';
 import { hub } from './ws/hub.js';
 import { MSG, parse, send } from './ws/messages.js';
-import { handleMessage } from './ws/handlers.js';
+import { handleMessage, setMode } from './ws/handlers.js';
 import { mountMedia } from './media/streamer.js';
 import { uploadRouter } from './media/upload.js';
 import { startDriftCorrector } from './sync/driftCorrector.js';
 
 const app = express();
 app.use(cors());
-app.get('/health', (_req, res) => res.json({ ok: true, devices: hub.devices.size }));
+app.get('/health', (_req, res) => res.json({ ok: true, devices: hub.devices.size, mode: hub.mode }));
+// Experiment switch, e.g. /api/mode?drift=threshold&schedule=true&latencyComp=false
+app.get('/api/mode', (req, res) => {
+  const b = (v) => (v === 'true' ? true : v === 'false' ? false : undefined);
+  res.json(setMode({ drift: req.query.drift, schedule: b(req.query.schedule), latencyComp: b(req.query.latencyComp) }));
+});
 mountMedia(app);
 app.use(uploadRouter);
 
@@ -35,7 +40,9 @@ wss.on('connection', (ws) => {
         ws.close();
         return;
       }
-      send(ws, MSG.WELCOME, { deviceId: device.id, maxDevices: config.maxDevices });
+      send(ws, MSG.WELCOME, { deviceId: device.id, maxDevices: config.maxDevices, mode: hub.mode });
+      const comp = hub.state.latencyComp?.[device.id];
+      if (comp !== undefined) send(ws, MSG.LATENCY_COMP, { ms: comp, source: 'acoustic' });
       hub.broadcastDevices();
       log.info('joined:', device.name, `(${hub.devices.size}/${config.maxDevices})`);
       return;

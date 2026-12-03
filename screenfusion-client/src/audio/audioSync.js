@@ -1,5 +1,7 @@
 import { serverNow } from '../services/clockSync';
-import { DRIFT_NUDGE_MS, DRIFT_SEEK_MS } from '../utils/constants';
+import { getState } from '../state/store';
+import { decideDrift } from '../sync/driftPolicy';
+import { logSync } from '../services/syncLogger';
 
 let player = null; // expo-video VideoPlayer
 let rate = 1;
@@ -13,22 +15,28 @@ export const getPositionSec = () => {
 /** In 'master' mode only the master plays sound (avoids echo between phones). */
 export const shouldMute = (isMaster, mode = 'master') => mode === 'master' && !isMaster;
 
+function setRate(r) {
+  if (Math.abs(r - rate) < 1e-4) return;
+  rate = r;
+  try { player.playbackRate = r; } catch {}
+}
+
 /** Called for every `sync` message: compare real position with expected and correct it. */
 export function handleSync({ serverTime, position }) {
   try {
     if (!player || !player.playing) return;
-    const expected = position + (serverNow() - serverTime) / 1000;
-    const driftMs = (player.currentTime - expected) * 1000; // > 0 means this phone is ahead
-    const abs = Math.abs(driftMs);
-    if (abs > DRIFT_SEEK_MS) {
+    const now = serverNow();
+    const expected = position + (now - serverTime) / 1000;
+    const pos = player.currentTime;
+    const driftMs = (pos - expected) * 1000; // > 0 means this phone is ahead
+    const { mode, clock } = getState();
+    const d = decideDrift(driftMs, mode.drift);
+    if (d.action === 'seek') {
       player.currentTime = expected;
-      if (rate !== 1) { rate = 1; player.playbackRate = 1; }
-    } else if (abs > DRIFT_NUDGE_MS) {
-      rate = driftMs > 0 ? 0.97 : 1.03;
-      player.playbackRate = rate;
-    } else if (rate !== 1) {
-      rate = 1;
-      player.playbackRate = 1;
+      setRate(1);
+    } else if (d.action === 'rate') {
+      setRate(d.rate);
     }
+    logSync({ t: Math.round(now), pos: Math.round(pos * 1000), rate: +rate.toFixed(4), rtt: clock.rtt, off: Math.round(clock.offset), drift: Math.round(driftMs * 10) / 10, action: d.action });
   } catch {}
 }

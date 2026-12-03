@@ -15,6 +15,9 @@ let state = {
   buffering: false,
   playing: false,
   clock: { offset: 0, rtt: null, good: false },
+  mode: { drift: 'proportional', schedule: true, latencyComp: true }, // set by the server
+  latency: { acoustic: null, self: null },
+  acoustic: null,        // last acoustic calibration status / result
 };
 const listeners = new Set();
 
